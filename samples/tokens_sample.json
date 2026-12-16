@@ -1,0 +1,21 @@
+{
+  "_disclaimer": "SOLO CON FINES EDUCATIVOS - TOKENS 100% SINTÉTICOS Y FALSOS PARA AUDITORÍA OFFLINE.",
+  "capture_timestamp": 1797379200,
+  "tokens": [
+    {
+      "name": "token_admin_alg_none",
+      "description": "Token sintético sin firma (alg: none) y sin fecha de expiración.",
+      "token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJhZG1pbi1kZW1vIiwicm9sZSI6InN1cGVyYWRtaW4ifQ."
+    },
+    {
+      "name": "token_dev_weak_secret_pii",
+      "description": "Token sintético firmado con secreto débil de diccionario, expirado, TTL de 30 días y PII expuesta.",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJkZXYtYXV0aCIsInN1YiI6InVzZXItMTA0MiIsImlhdCI6MTcwMDAwMDAwMCwiZXhwIjoxNzAyNTkyMDAwLCJwYXNzd29yZCI6IkZha2VEZXZQYXNzd29yZDEyMyIsImNyZWRpdF9jYXJkIjoiNDExMS0xMTExLTExMTEtMTExMSJ9.A257h1zc6xOtp9MgernAbAqjRG6Cg4o5Wb2CLYZpCIM"
+    },
+    {
+      "name": "token_servicio_saludable",
+      "description": "Token sintético endurecido de referencia (HS256 fuerte, TTL 1h, claims completos y sin PII).",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2F1dGgudGllbmRhLWRlbW8ubG9jYWwiLCJzdWIiOiJzdmMtY2F0YWxvZy0wMSIsImlhdCI6MTc5NzM3NzQwMCwiZXhwIjoxNzk3MzgxMDAwLCJzY29wZSI6InJlYWQ6Y2F0YWxvZyJ9.fRazemvNf8v06j9JJLbK_d-hOxxSX-jYOYMZ6FUtm70"
+    }
+  ]
+}

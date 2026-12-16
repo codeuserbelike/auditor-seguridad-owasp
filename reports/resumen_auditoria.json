@@ -1,0 +1,354 @@
+{
+  "generated_at": "2026-12-16 04:41:22 UTC",
+  "scan_dir": "samples",
+  "global_score": 47,
+  "global_grade": "F",
+  "module_scores": {
+    "HTTP Headers": 58,
+    "JWT Security": 74,
+    "Secret Scanner": 10
+  },
+  "total_findings": 25,
+  "by_severity": {
+    "CRITICAL": 6,
+    "HIGH": 6,
+    "MEDIUM": 7,
+    "LOW": 6
+  },
+  "by_owasp": {
+    "A02:2021 Cryptographic Failures": 10,
+    "A05:2021 Security Misconfiguration": 10,
+    "A07:2021 Identification and Authentication Failures": 5
+  },
+  "has_critical": true,
+  "details": {
+    "http_headers": {
+      "score": 58,
+      "grade": "F",
+      "endpoints": [
+        {
+          "endpoint": "api-pagos-legacy",
+          "score": 32,
+          "grade": "F",
+          "findings_count": 9
+        },
+        {
+          "endpoint": "api-clientes-v2",
+          "score": 85,
+          "grade": "B",
+          "findings_count": 3
+        }
+      ]
+    },
+    "jwt_security": {
+      "score": 74,
+      "grade": "C",
+      "tokens": [
+        {
+          "label": "token_admin_alg_none",
+          "alg": "none",
+          "score": 65,
+          "grade": "D",
+          "findings_count": 3
+        },
+        {
+          "label": "token_dev_weak_secret_pii",
+          "alg": "HS256",
+          "score": 56,
+          "grade": "F",
+          "findings_count": 4
+        },
+        {
+          "label": "token_servicio_saludable",
+          "alg": "HS256",
+          "score": 100,
+          "grade": "A",
+          "findings_count": 0
+        }
+      ]
+    },
+    "secret_scanner": {
+      "score": 10,
+      "grade": "F",
+      "files_scanned": 3,
+      "findings_count": 6
+    }
+  },
+  "findings": [
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-001",
+      "title": "Cabecera Strict-Transport-Security (HSTS) ausente",
+      "severity": "HIGH",
+      "owasp_category": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319",
+      "target": "api-pagos-legacy :: Strict-Transport-Security",
+      "evidence": "Cabecera no presente en la respuesta HTTP.",
+      "remediation": "Agregar 'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload'."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-003",
+      "title": "Cabecera Content-Security-Policy (CSP) ausente",
+      "severity": "HIGH",
+      "owasp_category": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "target": "api-pagos-legacy :: Content-Security-Policy",
+      "evidence": "Cabecera no presente en la respuesta HTTP.",
+      "remediation": "Definir una política estricta, ej.: \"Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'none'\"."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-005",
+      "title": "Cabecera X-Content-Type-Options ausente o incorrecta",
+      "severity": "MEDIUM",
+      "owasp_category": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-16",
+      "target": "api-pagos-legacy :: X-Content-Type-Options",
+      "evidence": "Valor actual: Ausente",
+      "remediation": "Configurar 'X-Content-Type-Options: nosniff'."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-006",
+      "title": "Protección anti-Clickjacking ausente (X-Frame-Options / frame-ancestors)",
+      "severity": "MEDIUM",
+      "owasp_category": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-1021",
+      "target": "api-pagos-legacy :: X-Frame-Options",
+      "evidence": "Ni X-Frame-Options ni CSP frame-ancestors están definidos.",
+      "remediation": "Establecer 'X-Frame-Options: DENY' (o SAMEORIGIN) y CSP frame-ancestors."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-008",
+      "title": "Cabecera Referrer-Policy ausente",
+      "severity": "LOW",
+      "owasp_category": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200",
+      "target": "api-pagos-legacy :: Referrer-Policy",
+      "evidence": "Cabecera no presente en la respuesta HTTP.",
+      "remediation": "Configurar 'Referrer-Policy: strict-origin-when-cross-origin' o 'no-referrer'."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-010",
+      "title": "Cabecera Permissions-Policy ausente",
+      "severity": "LOW",
+      "owasp_category": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "target": "api-pagos-legacy :: Permissions-Policy",
+      "evidence": "Cabecera no presente en la respuesta HTTP.",
+      "remediation": "Definir 'Permissions-Policy: geolocation=(), camera=(), microphone=()'."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-011",
+      "title": "Exposición de versión en cabecera Server (Information Disclosure)",
+      "severity": "LOW",
+      "owasp_category": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200",
+      "target": "api-pagos-legacy :: Server",
+      "evidence": "Server: Apache/2.4.49 (Unix)",
+      "remediation": "Ocultar o suprimir el número de versión del servidor web (ej. server_tokens off)."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-012",
+      "title": "Exposición de tecnología en cabecera X-Powered-By",
+      "severity": "LOW",
+      "owasp_category": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-200",
+      "target": "api-pagos-legacy :: X-Powered-By",
+      "evidence": "X-Powered-By: Express 4.17.1",
+      "remediation": "Eliminar la cabecera X-Powered-By en la configuración del framework o proxy."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-013",
+      "title": "CORS crítico: origen comodín '*' combinado con credenciales habilitadas",
+      "severity": "CRITICAL",
+      "owasp_category": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-942",
+      "target": "api-pagos-legacy :: Access-Control-Allow-Origin",
+      "evidence": "Access-Control-Allow-Origin: * + Access-Control-Allow-Credentials: true",
+      "remediation": "Reemplazar '*' por una lista blanca estricta de orígenes confiables al usar Access-Control-Allow-Credentials: true."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-002",
+      "title": "HSTS con max-age inferior al mínimo recomendado (1 año)",
+      "severity": "MEDIUM",
+      "owasp_category": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-319",
+      "target": "api-clientes-v2 :: Strict-Transport-Security",
+      "evidence": "Strict-Transport-Security: max-age=86400; includeSubDomains",
+      "remediation": "Incrementar max-age al menos a 31536000 segundos (1 año)."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-004",
+      "title": "Content-Security-Policy permisiva ('unsafe-inline' o 'unsafe-eval')",
+      "severity": "MEDIUM",
+      "owasp_category": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "target": "api-clientes-v2 :: Content-Security-Policy",
+      "evidence": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'",
+      "remediation": "Eliminar 'unsafe-inline' y 'unsafe-eval'; utilizar nonces o hashes criptográficos para scripts legítimos."
+    },
+    {
+      "module": "HTTP Headers",
+      "rule_id": "HDR-010",
+      "title": "Cabecera Permissions-Policy ausente",
+      "severity": "LOW",
+      "owasp_category": "A05:2021 Security Misconfiguration",
+      "cwe": "CWE-693",
+      "target": "api-clientes-v2 :: Permissions-Policy",
+      "evidence": "Cabecera no presente en la respuesta HTTP.",
+      "remediation": "Definir 'Permissions-Policy: geolocation=(), camera=(), microphone=()'."
+    },
+    {
+      "module": "JWT Security",
+      "rule_id": "JWT-001",
+      "title": "Bypass de firma JWT detectado (alg: none o firma vacía)",
+      "severity": "CRITICAL",
+      "owasp_category": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-347",
+      "target": "token_admin_alg_none :: header.alg",
+      "evidence": "alg='none', longitud de firma=0",
+      "remediation": "Rechazar explícitamente 'alg: none' y fijar en servidor una lista blanca de algoritmos permitidos (ej. RS256 o HS256 con clave robusta)."
+    },
+    {
+      "module": "JWT Security",
+      "rule_id": "JWT-002",
+      "title": "Token JWT sin fecha de expiración (claim 'exp' ausente)",
+      "severity": "HIGH",
+      "owasp_category": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-613",
+      "target": "token_admin_alg_none :: payload.exp",
+      "evidence": "Claim 'exp' ausente; el token sería válido indefinidamente.",
+      "remediation": "Incluir siempre 'exp' con vida útil corta (ej. 15-60 minutos) y usar refresh tokens."
+    },
+    {
+      "module": "JWT Security",
+      "rule_id": "JWT-005",
+      "title": "Faltan claims estándar de identidad/trazabilidad (iss, sub, iat)",
+      "severity": "LOW",
+      "owasp_category": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-287",
+      "target": "token_admin_alg_none :: payload",
+      "evidence": "Claims ausentes: iss, iat",
+      "remediation": "Emitir y validar 'iss' (emisor), 'sub' (sujeto) e 'iat' (fecha de emisión)."
+    },
+    {
+      "module": "JWT Security",
+      "rule_id": "JWT-003",
+      "title": "Token JWT expirado",
+      "severity": "MEDIUM",
+      "owasp_category": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-613",
+      "target": "token_dev_weak_secret_pii :: payload.exp",
+      "evidence": "exp=1702592000 es anterior al timestamp de referencia (1797379200).",
+      "remediation": "Asegurar que el backend rechace tokens expirados y rotar sesiones caducadas."
+    },
+    {
+      "module": "JWT Security",
+      "rule_id": "JWT-004",
+      "title": "Token JWT con TTL excesivo (> 24 horas)",
+      "severity": "MEDIUM",
+      "owasp_category": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-613",
+      "target": "token_dev_weak_secret_pii :: payload.exp",
+      "evidence": "TTL calculado de 720.0 horas (máximo recomendado: 24h).",
+      "remediation": "Reducir la vigencia del access token a <= 1 hora e implementar refresh tokens rotativos."
+    },
+    {
+      "module": "JWT Security",
+      "rule_id": "JWT-006",
+      "title": "Firma HMAC vulnerable a secreto débil o por defecto",
+      "severity": "CRITICAL",
+      "owasp_category": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-798",
+      "target": "token_dev_weak_secret_pii :: signature (HS256)",
+      "evidence": "Firma validada con secreto común de diccionario (enmascarado: 'ES***********').",
+      "remediation": "Rotar inmediatamente la clave de firma por un secreto aleatorio de al menos 256 bits almacenado en un gestor de secretos, o migrar a firma asimétrica (RS256/EdDSA)."
+    },
+    {
+      "module": "JWT Security",
+      "rule_id": "JWT-007",
+      "title": "Exposición de PII o credenciales en texto claro dentro del payload JWT",
+      "severity": "HIGH",
+      "owasp_category": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-312",
+      "target": "token_dev_weak_secret_pii :: payload",
+      "evidence": "Campos sensibles detectados en payload: credit_card, password",
+      "remediation": "Nunca incluir contraseñas, tarjetas ni PII sensible en un JWT (JWS); almacenar solo identificadores mínimos (sub, roles) o usar JWE si requiere cifrado."
+    },
+    {
+      "module": "Secret Scanner",
+      "rule_id": "SEC-001",
+      "title": "Clave de acceso AWS hardcodeada (AKIA...)",
+      "severity": "CRITICAL",
+      "owasp_category": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-798",
+      "target": "api_config_vulnerable.py:19",
+      "evidence": "AWS_ACCESS_KEY_ID = \"AKIA**************LE\"",
+      "remediation": "Revocar la credencial en AWS IAM, migrar a roles IAM temporales o variables de entorno gestionadas (AWS Secrets Manager)."
+    },
+    {
+      "module": "Secret Scanner",
+      "rule_id": "SEC-003",
+      "title": "Cadena de conexión a base de datos con contraseña embebida",
+      "severity": "CRITICAL",
+      "owasp_category": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-798",
+      "target": "api_config_vulnerable.py:22",
+      "evidence": "DATABASE_URL = \"postgresql://demo_admin:Clav*************6!@localhost:5432/tienda_demo\"",
+      "remediation": "Inyectar la cadena de conexión mediante variables de entorno (DATABASE_URL) y rotar la contraseña comprometida."
+    },
+    {
+      "module": "Secret Scanner",
+      "rule_id": "SEC-004",
+      "title": "Clave de firma o secreto de aplicación hardcodeado (SECRET_KEY)",
+      "severity": "HIGH",
+      "owasp_category": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-798",
+      "target": "api_config_vulnerable.py:25",
+      "evidence": "SECRET_KEY = \"clav*****************************11\"",
+      "remediation": "Leer SECRET_KEY desde variables de entorno (`os.getenv`) o un gestor de secretos y nunca versionar claves reales."
+    },
+    {
+      "module": "Secret Scanner",
+      "rule_id": "SEC-005",
+      "title": "API Key o credencial de servicio hardcodeada",
+      "severity": "HIGH",
+      "owasp_category": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-798",
+      "target": "api_config_vulnerable.py:28",
+      "evidence": "PAYMENT_API_KEY = \"sk_t***********************************54\"",
+      "remediation": "Rotar la API key y almacenarla en variables de entorno o secretos de CI/CD."
+    },
+    {
+      "module": "Secret Scanner",
+      "rule_id": "SEC-002",
+      "title": "Cabecera de llave privada criptográfica (PEM) en el código",
+      "severity": "CRITICAL",
+      "owasp_category": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-798",
+      "target": "api_config_vulnerable.py:32",
+      "evidence": "-----BEGIN RSA PRIVATE KEY----- [CONTENIDO REDACTADO]",
+      "remediation": "Eliminar inmediatamente la llave privada del repositorio, rotar el par de llaves y cargarla desde un vault seguro en tiempo de ejecución."
+    },
+    {
+      "module": "Secret Scanner",
+      "rule_id": "SEC-006",
+      "title": "Secreto potencial de alta entropía en 'INTERNAL_SERVICE_AUTH'",
+      "severity": "MEDIUM",
+      "owasp_category": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-798",
+      "target": "api_config_vulnerable.py:38",
+      "evidence": "INTERNAL_SERVICE_AUTH = \"xK9#*****************************M5\" (entropía=5.13 bits/car)",
+      "remediation": "Verificar si el valor es una credencial real; de serlo, moverlo a variables de entorno y rotarlo."
+    }
+  ]
+}

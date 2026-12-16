@@ -1,0 +1,28 @@
+{
+  "_disclaimer": "DATOS 100% SINTÉTICOS PARA DEMOSTRACIÓN EDUCATIVA DEFENSIVA (OFFLINE). NO REPRESENTA NINGÚN SERVIDOR REAL.",
+  "endpoints": [
+    {
+      "name": "api-pagos-legacy",
+      "description": "Respuesta HTTP sintética sin endurecimiento (múltiples hallazgos OWASP A05 y A02).",
+      "headers": {
+        "Content-Type": "application/json",
+        "Server": "Apache/2.4.49 (Unix)",
+        "X-Powered-By": "Express 4.17.1",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Credentials": "true"
+      }
+    },
+    {
+      "name": "api-clientes-v2",
+      "description": "Respuesta HTTP sintética parcialmente endurecida con HSTS corto y CSP permisiva.",
+      "headers": {
+        "Content-Type": "application/json",
+        "Strict-Transport-Security": "max-age=86400; includeSubDomains",
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      }
+    }
+  ]
+}
